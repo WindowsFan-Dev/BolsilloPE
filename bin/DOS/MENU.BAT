@@ -24,8 +24,8 @@ if "%op%"=="1" goto clean
 goto menu
 
 :clean
-del /s /q C:\*.tmp 2>nul
-del /s /q C:\*.bak 2>nul
+del C:\*.tmp 2>nul
+del C:\*.bak 2>nul
 echo Limpieza completada en C:\!
 pause
 goto menu
