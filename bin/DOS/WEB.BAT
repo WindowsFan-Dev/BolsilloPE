@@ -1,10 +1,14 @@
 @echo off
 cls
-echo === BOLSILLO-PE: NAVEGADOR WEB PARA MS-DOS ===
-if exist WEB\ARACHNE.BAT ( call WEB\ARACHNE.BAT & goto end )
-if exist WEB\LYNX.EXE ( WEB\LYNX.EXE http://frogfind.com & goto end )
-if exist WEB\HTGET.EXE ( WEB\HTGET.EXE -o PAGE.HTM http://example.com & type PAGE.HTM | more & goto end )
-echo [!] Coloca Arachne (arachne.bat), Lynx (lynx.exe) o mTCP (htget.exe) en \USB_Apps\DOS\WEB\
-echo Tip: Usa http://frogfind.com o http://68k.news para navegar ultra rapido en MS-DOS!
+echo === BOLSILLO-PE: INICIANDO RED Y NAVEGADOR WEB DOS ===
+cd \WEB
+if exist PCNTPK.COM PCNTPK.COM int=0x60
+set WATTCP.CFG=C:\WEB
+if exist LYNX.EXE (
+    LYNX.EXE http://frogfind.com
+    goto end
+)
+echo [!] Lynx preinstalado listo en \WEB\. Ejecuta LYNX.EXE http://frogfind.com
 pause
 :end
+cd \
